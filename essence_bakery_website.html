@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3Essence - Artisan Bakery | Fresh Baked Goods Daily</title>
+    <meta name="description" content="3Essence Artisan Bakery - Home of the finest fresh baked breads, pastries, and desserts. Made with love using traditional recipes and premium ingredients.">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* =================================
+           CSS RESET AND BASE STYLES
+        ================================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fdfcf8;
+            overflow-x: hidden;
+        }
+
+        /* =================================
+           CSS CUSTOM PROPERTIES (VARIABLES)
+        ================================= */
+        :root {
+            /* Color Palette */
+            --primary-brown: #8b4513;
+            --warm-gold: #daa520;
+            --cream: #f5f5dc;
+            --light-wheat: #f5deb3;
+            --dark-chocolate: #3e2723;
+            --soft-beige: #faf0e6;
+            --text-dark: #2c1810;
+            --text-medium: #5d4037;
+            --accent-orange: #ff6b35;
+            
+            /* Spacing */
+            --section-padding: 4rem 5%;
+            --container-max-width: 1200px;
+            
+            /* Typography */
+            --font-primary: 'Georgia', 'Times New Roman', serif;
+            --font-secondary: 'Arial', sans-serif;
+            
+            /* Shadows */
+            --shadow-light: 0 2px 10px rgba(139, 69, 19, 0.1);
+            --shadow-medium: 0 4px 20px rgba(139, 69, 19, 0.15);
+            --shadow-heavy: 0 8px 30px rgba(139, 69, 19, 0.2);
+            
+            /* Border Radius */
+            --border-radius: 8px;
+            --border-radius-large: 15px;
+        }
+
+        /* =================================
+           HEADER AND NAVIGATION STYLES
+        ================================= */
+        header {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-wheat) 100%);
+            box-shadow: var(--shadow-medium);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        /* Navigation container */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+        }
+
+        /* Logo/Brand styles */
+        .logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: var(--primary-brown);
+            text-decoration: none;
+            letter-spacing: 1px;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: var(--warm-gold);
+        }
+
+        /* Navigation links container */
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        /* Individual navigation links */
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        /* Hover effect for navigation links */
+        .nav-links a:hover {
+            color: var(--primary-brown);
+        }
+
+        /* Underline animation for navigation links */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--warm-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a:focus::after {
+            width: 100%;
+        }
+
+        /* Focus styles for accessibility */
+        .nav-links a:focus {
+            outline: 2px solid var(--warm-gold);
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+
+        /* Mobile menu toggle button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 0.5rem;
+            border: none;
+            background: transparent;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+        }
+
+        .menu-toggle:hover {
+            background-color: rgba(139, 69, 19, 0.1);
+        }
+
+        .menu-toggle:focus {
+            outline: 2px solid var(--warm-gold);
+            outline-offset: 2px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-brown);
+            margin: 3px 0;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        /* =================================
+           MAIN CONTENT AREA
+        ================================= */
+        main {
+            margin-top: 80px; /* Offset for fixed header */
+        }
+
+        /* General section styles */
+        section {
+            padding: var(--section-padding);
+            max-width: var(--container-max-width);
+            margin: 0 auto;
+        }
+
+        /* Section title styles */
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            color: var(--dark-chocolate);
+            margin-bottom: 3rem;
+            position: relative;
+            font-weight: bold;
+        }
+
+        /* Decorative underline for section titles */
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--warm-gold), var(--accent-orange));
+            border-radius: 2px;
+        }
+
+        /* =================================
+           HERO SECTION STYLES
+        ================================= */
+        .hero {
+            height: 80vh;
+            min-height: 600px;
+            background: linear-gradient(
+                rgba(139, 69, 19, 0.4), 
+                rgba(62, 39, 35, 0.6)
+            ), 
+            url('https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hero content container */
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        /* Hero main heading */
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+            animation: fadeInUp 1s ease;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Hero subtitle */
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            animation: fadeInUp 1s ease 0.3s both;
+            line-height: 1.8;
+        }
+
+        /* Call-to-action button in hero */
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--warm-gold), var(--accent-orange));
+            color: white;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease 0.6s both;
+            box-shadow: var(--shadow-medium);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-heavy);
+            background: linear-gradient(135deg, var(--accent-orange), var(--warm-gold));
+        }
+
+        .cta-button:focus {
+            outline: 3px solid rgba(255, 255, 255, 0.8);
+            outline-offset: 2px;
+        }
+
+        /* =================================
+           ABOUT SECTION STYLES
+        ================================= */
+        .about {
+            background: var(--soft-beige);
+            border-radius: var(--border-radius-large);
+            padding: 4rem;
+            margin: 4rem 0;
+            box-shadow: var(--shadow-light);
+            text-align: center;
+        }
+
+        .about p {
+            font-size: 1.2rem;
+            color: var(--text-medium);
+            line-height: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* =================================
+           MENU GRID STYLES
+        ================================= */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        /* Individual menu item cards */
+        .menu-item {
+            background: white;
+            border-radius: var(--border-radius-large);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        /* Menu item images */
+        .menu-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Menu item content */
+        .menu-content {
+            padding: 2rem;
+        }
+
+        .menu-content h3 {
+            font-size: 1.6rem;
+            color: var(--dark-chocolate);
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+        }
+
+        .menu-content p {
+            color: var(--text-medium);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Price styling */
+        .price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--primary-brown);
+            text-align: right;
+        }
+
+        /* =================================
+           CONTACT FORM STYLES
+        ================================= */
+        .contact-section {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--light-wheat) 100%);
+            padding: 4rem;
+            border-radius: var(--border-radius-large);
+            margin: 4rem 0;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: var(--border-radius-large);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 1.1rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: var(--font-primary);
+            transition: all 0.3s ease;
+            background-color: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--warm-gold);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.1);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Submit button */
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-brown), var(--warm-gold));
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+            background: linear-gradient(135deg, var(--warm-gold), var(--primary-brown));
+        }
+
+        .submit-btn:focus {
+            outline: 3px solid rgba(218, 165, 32, 0.5);
+            outline-offset: 2px;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Form validation error styles */
+        .error {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+            font-weight: 500;
+        }
+
+        .form-group input.invalid,
+        .form-group textarea.invalid {
+            border-color: #e74c3c;
+            background-color: #ffebee;
+        }
+
+        /* =================================
+           FOOTER STYLES
+        ================================= */
+        footer {
+            background: var(--dark-chocolate);
+            color: white;
+            text-align: center;
+            padding: 3rem 5%;
+        }
+
+        /* Social media links container */
+        .social-links {
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            margin: 0 1.5rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: var(--warm-gold);
+            transform: translateY(-3px);
+        }
+
+        .social-links a:focus {
+            outline: 2px solid var(--warm-gold);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        /* Copyright text */
+        .copyright {
+            font-size: 1rem;
+            opacity: 0.9;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 1.5rem;
+        }
+
+        /* =================================
+           ANIMATIONS
+        ================================= */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* =================================
+           RESPONSIVE DESIGN - TABLET
+        ================================= */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 3.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2.4rem;
+            }
+        }
+
+        /* =================================
+           RESPONSIVE DESIGN - MOBILE
+        ================================= */
+        @media (max-width: 768px) {
+            /* Mobile navigation */
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--cream);
+                flex-direction: column;
+                padding: 2rem 0;
+                box-shadow: var(--shadow-medium);
+                gap: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            /* Logo sizing for mobile */
+            .logo {
+                font-size: 1.8rem;
+            }
+
+            /* Hero section adjustments */
+            .hero {
+                height: 70vh;
+                background-attachment: scroll;
+            }
+
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+            }
+
+            /* Section adjustments */
+            section {
+                padding: 3rem 5%;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            /* Menu grid for mobile */
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            /* Form adjustments */
+            .contact-form {
+                padding: 2rem;
+                margin: 1rem;
+            }
+
+            .about {
+                padding: 2.5rem;
+                margin: 2rem 0;
+            }
+        }
+
+        /* =================================
+           RESPONSIVE DESIGN - SMALL MOBILE
+        ================================= */
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .cta-button {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .social-links a {
+                font-size: 1.5rem;
+                margin: 0 1rem;
+            }
+        }
+
+        /* =================================
+           ACCESSIBILITY ENHANCEMENTS
+        ================================= */
+        /* Skip to main content link for screen readers */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: var(--warm-gold);
+            color: white;
+            padding: 8px;
+            text-decoration: none;
+            border-radius: 4px;
+            z-index: 10000;
+        }
+
+        .skip-link:focus {
+            top: 6px;
+        }
+
+        /* High contrast mode support */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary-brown: #000;
+                --text-dark: #000;
+                --text-medium: #333;
+            }
+        }
+
+        /* Reduced motion support */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .hero {
+                background-attachment: scroll;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- =============================
+         HEADER AND NAVIGATION
+    ============================= -->
+    <header>
+        <nav role="navigation" aria-label="Main navigation">
+            <a href="#home" class="logo" aria-label="3Essence Bakery Home">3Essence</a>
+            <ul class="nav-links" id="navLinks" role="menubar">
+                <li role="none"><a href="#home" role="menuitem">Home</a></li>
+                <li role="none"><a href="#about" role="menuitem">About</a></li>
+                <li role="none"><a href="#menu" role="menuitem">Menu</a></li>
+                <li role="none"><a href="#contact" role="menuitem">Contact</a></li>
+            </ul>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- =============================
+         MAIN CONTENT AREA
+    ============================= -->
+    <main id="main">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1>Welcome to 3Essence</h1>
+                <p>Where artisan craftsmanship meets heavenly flavors. Experience the perfect blend of tradition, passion, and premium ingredients in every bite.</p>
+                <a href="#menu" class="cta-button">Explore Our Menu</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2 class="section-title">Our Story</h2>
+            <div class="about">
+                <p>At 3Essence, we believe that great baking is an art form that touches the soul. Founded with a passion for traditional baking methods and premium ingredients, we craft each item with love and dedication. Our three core essences - <strong>Quality</strong>, <strong>Tradition</strong>, and <strong>Innovation</strong> - guide everything we do. From our signature sourdough breads baked fresh daily to our delicate pastries and decadent desserts, every creation tells a story of craftsmanship and care. Come taste the difference that passion makes.</p>
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section id="menu">
+            <h2 class="section-title">Our Delicious Menu</h2>
+            <div class="menu-grid">
+                <!-- Artisan Breads -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1549931319-a545dcf3bc73?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Freshly baked artisan sourdough bread with golden crust">
+                    <div class="menu-content">
+                        <h3>Artisan Sourdough</h3>
+                        <p>Our signature sourdough bread, fermented for 24 hours using our century-old starter. Crispy crust with a perfectly tender crumb.</p>
+                        <div class="price">₦2,500</div>
+                    </div>
+                </div>
+
+                <!-- Croissants -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab794f4ade40?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Buttery golden croissants with flaky layers">
+                    <div class="menu-content">
+                        <h3>French Croissants</h3>
+                        <p>Buttery, flaky pastries made with premium French butter. Available in classic, almond, and chocolate varieties.</p>
+                        <div class="price">₦800</div>
+                    </div>
+                </div>
+
+                <!-- Chocolate Cake -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Rich chocolate cake with smooth ganache frosting">
+                    <div class="menu-content">
+                        <h3>Decadent Chocolate Cake</h3>
+                        <p>Rich, moist chocolate cake layered with silky ganache. Made with premium Belgian chocolate for the ultimate indulgence.</p>
+                        <div class="price">₦4,500</div>
+                    </div>
+                </div>
+
+                <!-- Fruit Tarts -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Colorful fresh fruit tarts with pastry cream">
+                    <div class="menu-content">
+                        <h3>Seasonal Fruit Tarts</h3>
+                        <p>Delicate pastry shells filled with vanilla pastry cream and topped with fresh seasonal fruits. A perfect balance of flavors.</p>
+                        <div class="price">₦1,200</div>
+                    </div>
+                </div>
+
+                <!-- Cinnamon Rolls -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Warm cinnamon rolls with cream cheese glaze">
+                    <div class="menu-content">
+                        <h3>Cinnamon Rolls</h3>
+                        <p>Soft, warm rolls swirled with cinnamon and brown sugar, topped with our signature cream cheese glaze. Perfect with coffee.</p>
+                        <div class="price">₦900</div>
+                    </div>
+                </div>
+
+                <!-- Wedding Cakes -->
+                <div class="menu-item">
+                    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Elegant multi-tiered wedding cake with delicate decorations">
+                    <div class="menu-content">
+                        <h3>Custom Wedding Cakes</h3>
+                        <p>Stunning custom wedding cakes designed to make your special day unforgettable. Choose from our variety of flavors and designs.</p>
+                        <div class="price">From ₦25,000</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2 class="section-title">Get In Touch</h2>
+            <div class="contact-section">
+                <form class="contact-form" id="contactForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            required 
+                            aria-describedby="nameError"
+                            placeholder="Enter your full name"
+                        >
+                        <div class="error" id="nameError" role="alert">Please enter your full name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            aria-describedby="emailError"
+                            placeholder="Enter your email address"
+                        >
+                        <div class="error" id="emailError" role="alert">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea 
+                            id="message" 
+                            name="message" 
+                            required 
+                            aria-describedby="messageError"
+                            placeholder="Tell us about your bakery needs, special orders, or any questions you have..."
+                        ></textarea>
+                        <div class="error" id="messageError" role="alert">Please enter your message</div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fab fa-whatsapp" aria-hidden="true"></i>
+                        Send Message via WhatsApp
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- =============================
+         FOOTER
+    ============================= -->
+    <footer>
+        <div class="social-links">
+            <a href="https://facebook.com/3essence" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Facebook">
+                <i class="fab fa-facebook" aria-hidden="true"></i>
+            </a>
+            <a href="https://instagram.com/3essence" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Instagram">
+                <i class="fab fa-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="https://twitter.com/3essence" target="_blank" rel="noopener noreferrer" aria-label="Follow us on Twitter">
+                <i class="fab fa-twitter" aria-hidden="true"></i>
+            </a>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 3Essence Artisan Bakery. All rights reserved. | Crafting memories, one bite at a time.</p>
+        </div>
+    </footer>
+
+    <!-- =============================
+         JAVASCRIPT FUNCTIONALITY
+    ============================= -->
+    <script>
+        // =============================
+        // MOBILE NAVIGATION TOGGLE
+        // =============================
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        // Toggle mobile menu visibility
+        menuToggle.addEventListener('click', () => {
+            const isActive = navLinks.classList.contains('active');
+            navLinks.classList.toggle('active');
+            
+            // Update ARIA attribute for accessibility
+            menuToggle.setAttribute('aria-expanded', !isActive);
+            
+            // Animate hamburger menu icon
+            menuToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on navigation links
+        navLinks.addEventListener('click', (e) => {
+            if (e.target.tagName === 'A') {
+                navLinks.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.classList.remove('active');
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
+                navLinks.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.classList.remove('active');
+            }
+        });
+
+        // =============================
+        // FORM VALIDATION AND WHATSAPP INTEGRATION
+        // =============================
+        const contactForm = document.getElementById('contactForm');
+        const nameInput = document.getElementById('name');
+        const emailInput = document.getElementById('email');
+        const messageInput = document.getElementById('message');
+        const submitBtn = document.getElementById('submitBtn');
+
+        // Email validation regular expression
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // Function to display error messages
+        function showError(inputElement, errorElement, message) {
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+            inputElement.classList.add('invalid');
+            inputElement.setAttribute('aria-invalid', 'true');
+        }
+
+        // Function to clear error messages
+        function clearError(inputElement, errorElement) {
+            errorElement.style.display = 'none';
+            inputElement.classList.remove('invalid');
+            inputElement.setAttribute('aria-invalid', 'false');
+        }
+
+        // Real-time validation for name field
+        nameInput.addEventListener('input', () => {
+            const nameError = document.getElementById('nameError');
+            if (nameInput.value.trim().length > 0) {
+                clearError(nameInput, nameError);
+            }
+        });
+
+        // Real-time validation for email field
+        emailInput.addEventListener('input', () => {
+            const emailError = document.getElementById('emailError');
+            if (emailRegex.test(emailInput.value.trim())) {
+                clearError(emailInput, emailError);
+            }
+        });
+
+        // Real-time validation for message field
+        messageInput.addEventListener('input', () => {
+            const messageError = document.getElementById('messageError');
+            if (messageInput.value.trim().length > 0) {
+                clearError(messageInput, messageError);
+            }
+        });
+
+        // Form submission handler
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            let isFormValid = true;
+            
+            // Validate name field
+            const nameError = document.getElementById('nameError');
+            if (nameInput.value.trim().length === 0) {
+                showError(nameInput, nameError, 'Please enter your full name');
+                isFormValid = false;
+            } else if (nameInput.value.trim().length < 2) {
+                showError(nameInput, nameError, 'Name must be at least 2 characters long');
+                isFormValid = false;
+            } else {
+                clearError(nameInput, nameError);
+            }
+
+            // Validate email field
+            const emailError = document.getElementById('emailError');
+            if (emailInput.value.trim().length === 0) {
+                showError(emailInput, emailError, 'Please enter your email address');
+                isFormValid = false;
+            } else if (!emailRegex.test(emailInput.value.trim())) {
+                showError(emailInput, emailError, 'Please enter a valid email address');
+                isFormValid = false;
+            } else {
+                clearError(emailInput, emailError);
+            }
+
+            // Validate message field
+            const messageError = document.getElementById('messageError');
+            if (messageInput.value.trim().length === 0) {
+                showError(messageInput, messageError, 'Please enter your message');
+                isFormValid = false;
+            } else if (messageInput.value.trim().length < 10) {
+                showError(messageInput, messageError, 'Message must be at least 10 characters long');
+                isFormValid = false;
+            } else {
+                clearError(messageInput, messageError);
+            }
+
+            // If form is valid, proceed with WhatsApp integration
+            if (isFormValid) {
+                // Disable submit button to prevent double submission
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin" aria-hidden="true"></i> Sending...';
+
+                // Get form data
+                const name = nameInput.value.trim();
+                const email = emailInput.value.trim();
+                const message = messageInput.value.trim();
+                
+                // Format message for WhatsApp
+                const whatsappMessage = `Hello, my name is ${encodeURIComponent(name)}. My email is ${encodeURIComponent(email)}. ${encodeURIComponent(message)}`;
+                
+                // WhatsApp API URL with the specified phone number
+                const whatsappUrl = `https://wa.me/2348119376334?text=${whatsappMessage}`;
+                
+                // Open WhatsApp in a new tab
+                window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+                
+                // Reset form and button after successful submission
+                setTimeout(() => {
+                    contactForm.reset();
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i> Send Message via WhatsApp';
+                    
+                    // Show success message
+                    alert('Thank you for your message! WhatsApp has been opened with your message ready to send to 3Essence Bakery.');
+                }, 1500);
+            } else {
+                // Focus on the first invalid field
+                const firstInvalidField = contactForm.querySelector('.invalid');
+                if (firstInvalidField) {
+                    firstInvalidField.focus();
+                }
+            }
+        });
+
+        // =============================
+        // SMOOTH SCROLLING FOR NAVIGATION
+        // =============================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = target.offsetTop - headerHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // =============================
+        // HEADER BACKGROUND CHANGE ON SCROLL
+        // =============================
+        let lastScrollTop = 0;
+        const header = document.querySelector('header');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            // Change header background based on scroll position
+            if (scrollTop > 100) {
+                header.style.background = 'rgba(245, 245, 220, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, var(--cream) 0%, var(--light-wheat) 100%)';
+                header.style.backdropFilter = 'none';
+            }
+
+            // Optional: Hide/show header on scroll (uncomment if desired)
+            /*
+            if (scrollTop > lastScrollTop && scrollTop > 200) {
+                header.style.transform = 'translateY(-100%)';
+            } else {
+                header.style.transform = 'translateY(0)';
+            }
+            */
+            
+            lastScrollTop = scrollTop;
+        });
+
+        // =============================
+        // IMAGE LOADING OPTIMIZATION
+        // =============================
+        // Add loading animation for images
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('load', () => {
+                img.style.opacity = '1';
+            });
+            
+            // Set initial opacity and add transition
+            img.style.opacity = '0';
+            img.style.transition = 'opacity 0.5s ease';
+            
+            // If image is already loaded (cached), show it immediately
+            if (img.complete) {
+                img.style.opacity = '1';
+            }
+        });
+
+        // =============================
+        // ACCESSIBILITY ENHANCEMENTS
+        // =============================
+        
+        // Handle keyboard navigation for mobile menu
+        menuToggle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                menuToggle.click();
+            }
+        });
+
+        // Trap focus within mobile menu when open
+        navLinks.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.focus();
+            }
+        });
+
+        // =============================
+        // PERFORMANCE OPTIMIZATIONS
+        // =============================
+        
+        // Debounce scroll events for better performance
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Apply debounced scroll handler
+        const debouncedScrollHandler = debounce(() => {
+            // Any additional scroll-based functionality can go here
+        }, 100);
+
+        window.addEventListener('scroll', debouncedScrollHandler);
+
+        // =============================
+        // INTERSECTION OBSERVER FOR ANIMATIONS
+        // =============================
+        
+        // Add scroll-triggered animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        // Observe menu items for scroll animations
+        document.querySelectorAll('.menu-item').forEach(item => {
+            observer.observe(item);
+        });
+
+        // =============================
+        // ERROR HANDLING AND FALLBACKS
+        // =============================
+        
+        // Global error handler for WhatsApp functionality
+        window.addEventListener('error', (e) => {
+            console.error('An error occurred:', e.error);
+            
+            // If there's an issue with WhatsApp, provide fallback
+            if (e.error.message && e.error.message.includes('whatsapp')) {
+                alert('There was an issue opening WhatsApp. Please contact us directly at +2348119376334');
+            }
+        });
+
+        // Check if WhatsApp is available (mobile devices)
+        function isWhatsAppAvailable() {
+            return /Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+        }
+
+        // Enhance submit button text based on device
+        if (!isWhatsAppAvailable()) {
+            submitBtn.innerHTML = '<i class="fab fa-whatsapp" aria-hidden="true"></i> Open WhatsApp Web';
+        }
+
+        // =============================
+        // PAGE LOAD COMPLETION
+        // =============================
+        
+        // Remove any loading states once page is fully loaded
+        window.addEventListener('load', () => {
+            document.body.classList.add('loaded');
+            
+            // Announce to screen readers that page has loaded
+            const announcement = document.createElement('div');
+            announcement.setAttribute('aria-live', 'polite');
+            announcement.setAttribute('aria-atomic', 'true');
+            announcement.style.position = 'absolute';
+            announcement.style.left = '-10000px';
+            announcement.textContent = '3Essence Bakery website has loaded successfully';
+            document.body.appendChild(announcement);
+            
+            // Remove the announcement after screen readers have time to read it
+            setTimeout(() => {
+                document.body.removeChild(announcement);
+            }, 1000);
+        });
+
+        // =============================
+        // CONSOLE MESSAGE FOR DEVELOPERS
+        // =============================
+        console.log('%c🥖 Welcome to 3Essence Bakery! 🥐', 'color: #8b4513; font-size: 16px; font-weight: bold;');
+        console.log('%cThis website was crafted with love, just like our baked goods!', 'color: #daa520; font-size: 12px;');
+    </script>
+</body>
+</html>
